@@ -1,0 +1,55 @@
+{% if manifestos.exists %}
+{% for manifesto in manifestos %}
+<div class="manifesto-card bg-white/80 p-6 rounded shadow-md border-b-4 border-slate-500 mb-4">
+    <div class="flex justify-between items-start">
+        <h2 class="font-bold text-lg text-black">{{ manifesto.title }}</h2>
+        <span class="bg-slate-600 text-white px-3 py-1 rounded-full text-xs">{{ manifesto.status }}</span>
+    </div>
+    <div class="mt-4">
+        <div class="flex justify-between text-xs font-bold mb-1">
+            <span>Progress</span>
+            <span>{{ manifesto.progress }}%</span>
+        </div>
+        <div class="w-full bg-gray-200 h-1 rounded-full">
+            <div class="bg-blue-600 h-full" style="width: {{ manifesto.progress }}%;"></div>
+        </div>
+    </div>
+</div>
+{% empty %}
+<div class="text-center py-10 bg-white/40 rounded">
+    <p class="font-bold text-gray-700">No results for this district.</p>
+</div>
+{% endfor %}
+{% endif %}
+{% if manifestos.has_other_pages %}
+<div class="flex justify-center items-center space-x-3 mt-10 pb-10">
+    
+    {% if manifestos.has_previous %}
+        <button type="button" data-page="{{ manifestos.previous_page_number }}" 
+                class="pagi-btn w-10 h-10 flex items-center justify-center rounded-full border-2 border-gray-400 bg-white text-gray-700 hover:bg-gray-800 hover:text-white transition-colors duration-200 shadow-sm">
+            <span class="text-lg">←</span>
+        </button>
+    {% endif %}
+
+    {% for i in manifestos.paginator.page_range %}
+        {% if manifestos.number == i %}
+            <span class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-800 text-white font-bold shadow-md">
+                {{ i }}
+            </span>
+        {% else %}
+            <button type="button" data-page="{{ i }}" 
+                    class="pagi-btn w-10 h-10 flex items-center justify-center rounded-full border-2 border-gray-300 bg-white text-gray-700 hover:border-slate-800 hover:text-slate-800 transition-all duration-200">
+                {{ i }}
+            </button>
+        {% endif %}
+    {% endfor %}
+
+    {% if manifestos.has_next %}
+        <button type="button" data-page="{{ manifestos.next_page_number }}" 
+                class="pagi-btn w-10 h-10 flex items-center justify-center rounded-full border-2 border-gray-400 bg-white text-gray-700 hover:bg-gray-800 hover:text-white transition-colors duration-200 shadow-sm">
+            <span class="text-lg">→</span>
+        </button>
+    {% endif %}
+
+</div>
+{% endif %}

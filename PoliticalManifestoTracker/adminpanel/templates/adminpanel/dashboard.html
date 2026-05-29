@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/alpinejs" defer></script>
+</head>
+
+<body class="bg-gray-100 p-8" x-data="{ selectedRep: null }">
+
+<!-- TOP BAR -->
+<div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold">Admin Dashboard</h1>
+
+    <a href="{% url 'adminpanel:logout' %}" 
+       class="bg-red-600 text-white px-5 py-2 rounded-lg hover:bg-red-700">
+        Logout
+    </a>
+</div>
+
+<!-- ADD + SEARCH -->
+<div class="flex justify-between mb-6">
+    <a href="{% url 'adminpanel:add_representative' %}" 
+       class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+        Add Representative
+    </a>
+
+    <form method="GET">
+        <input type="text" name="search" placeholder="Search representative"
+               class="border px-3 py-2 rounded w-64">
+    </form>
+</div>
+
+<!-- SECTION 1 -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+{% for rep in representatives %}
+<div class="bg-white p-5 rounded shadow cursor-pointer hover:shadow-lg transition"
+     @click="selectedRep={{ rep.id }}">
+       {% if rep.profile_image %}
+        <img src="{{ rep.profile_image.url }}" 
+             alt="{{ rep.name }}" 
+             class="w-20 h-20 rounded-full object-cover border-2 border-gray-200">
+    {% else %}
+        <div class="w-20 h-20 rounded-full bg-gray-300 flex items-center justify-center text-gray-600 border-2 border-gray-200">
+            No Image
+        </div>
+    {% endif %}
+    <h2 class="text-xl font-bold">{{ rep.name }}</h2>
+    <p class="text-gray-600">{{ rep.party_name }}</p>
+    <p class="text-gray-600">{{ rep.district }}</p>
+
+    <div class="flex gap-3 mt-4">
+        <a href="{% url 'adminpanel:edit_representative' rep.id %}" 
+           class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">
+           Edit
+        </a>
+
+        <a href="{% url 'adminpanel:add_manifesto' rep.id %}" 
+           class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">
+           Add Manifesto
+        </a>
+
+        <a href="{% url 'adminpanel:delete_representative' rep.id %}" 
+           class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+           Delete
+        </a>
+    </div>
+</div>
+{% endfor %}
+
+</div>
+
+<!-- SECTION 2 -->
+<div class="mt-10" x-show="selectedRep !== null">
+
+{% for rep in representatives %}
+<div x-show="selectedRep === {{ rep.id }}">
+
+<h2 class="text-2xl font-bold mb-4">{{ rep.name }} Manifestos</h2>
+
+{% for m in rep.manifestos.all %}
+<div class="bg-white p-4 rounded shadow mb-4">
+
+    <h3 class="font-bold text-lg">{{ m.title }}</h3>
+    <p class="text-gray-600 mt-1">{{ m.details|truncatewords:20 }}</p>
+
+    <div class="flex gap-3 mt-3">
+        <a href="{% url 'adminpanel:edit_manifesto' m.id %}" 
+           class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">
+           Edit
+        </a>
+
+        <a href="{% url 'adminpanel:delete_manifesto' m.id %}" 
+           class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+           Delete
+        </a>
+    </div>
+
+</div>
+{% empty %}
+<p class="text-gray-500">No manifesto added yet.</p>
+{% endfor %}
+
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

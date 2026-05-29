@@ -1,0 +1,83 @@
+{% load i18n %} 
+{% for manifesto in manifestos %}
+<div class="manifesto-card bg-white/70 backdrop-blur-md p-6 rounded-sm shadow-md border-b-4 border-gray-400 {% if manifesto.status|lower == 'completed' %} 
+        bg-emerald-600 text-white border-emerald-800
+    {% elif manifesto.status|lower == 'not started' %} 
+        bg-red-500 text-white border-red-700
+    {% else %} 
+        bg-white/95 backdrop-blur-md text-slate-900 border-slate-800 
+    {% endif %}"">
+    <div class="flex justify-between items-start">
+        <div class="flex items-center space-x-3">
+            <span class="text-xl">{% if manifesto.status|lower == 'completed' %}✅
+                {% elif manifesto.status|lower == 'not started' %}🔜
+                {% else %}⏳{% endif %}</span>
+            <h2 class="font-bold text-lg italic text-black">{{ manifesto.title }}</h2>
+        </div>
+        <span class="bg-gray-500/80 text-white px-4 py-1 rounded-full text-xs font-semibold {% if manifesto.status|lower == 'completed' %} bg-emerald-600
+            {% elif manifesto.status|lower == 'not started' %} bg-red-500
+            {% else %} bg-slate-800 {% endif %}">{{ manifesto.status }}</span>
+    </div>
+    <p class="text-[10px] uppercase mt-1 text-gray-800 font-bold tracking-tight">{{ manifesto.subheading }}</p>
+    <div class="mt-6">
+        <div class="flex justify-between text-xs font-bold mb-1 italic">
+            <span> {% trans "Progress" %} </span>
+            <span>{{ manifesto.progress }}%</span>
+        </div>
+        <div class="w-full bg-gray-300 h-1 rounded-full overflow-hidden">
+            <div class=" h-full transition-all duration-500 ease-in-out
+         {% if manifesto.progress >= 100 %} 
+                bg-emerald-600 
+            {% elif manifesto.progress >= 70 %} 
+                bg-lime-400 
+            {% elif manifesto.progress >= 40 %}
+                bg-amber-400
+            {% else %} 
+                bg-slate-800 
+            {% endif %}" style="width: {{ manifesto.progress }}%;"></div>
+        </div>
+    </div>
+    <div class="mt-4">
+        <a href="{% url 'home:manifesto_detail' manifesto.id %}" class="text-blue-800 font-bold hover:underline text-sm inline-flex items-center">
+             {% trans "View Details" %} <span class="ml-2">→</span>
+        </a>
+    </div>
+</div>
+{% empty %}
+<div class="text-center py-20">
+    <p class="text-xl font-bold text-gray-600"> {% trans "No manifestos found." %}</p>
+</div>
+
+{% endfor %}
+{% if manifestos.has_other_pages %}
+<div class="flex justify-center items-center space-x-3 mt-10 pb-10">
+    
+    {% if manifestos.has_previous %}
+        <button type="button" data-page="{{ manifestos.previous_page_number }}" 
+                class="pagi-btn w-10 h-10 flex items-center justify-center rounded-full border-2 border-gray-400 bg-white text-gray-700 hover:bg-gray-800 hover:text-white transition-colors duration-200 shadow-sm">
+            <span class="text-lg">←</span>
+        </button>
+    {% endif %}
+
+    {% for i in manifestos.paginator.page_range %}
+        {% if manifestos.number == i %}
+            <span class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-800 text-white font-bold shadow-md">
+                {{ i }}
+            </span>
+        {% else %}
+            <button type="button" data-page="{{ i }}" 
+                    class="pagi-btn w-10 h-10 flex items-center justify-center rounded-full border-2 border-gray-300 bg-white text-gray-700 hover:border-slate-800 hover:text-slate-800 transition-all duration-200">
+                {{ i }}
+            </button>
+        {% endif %}
+    {% endfor %}
+
+    {% if manifestos.has_next %}
+        <button type="button" data-page="{{ manifestos.next_page_number }}" 
+                class="pagi-btn w-10 h-10 flex items-center justify-center rounded-full border-2 border-gray-400 bg-white text-gray-700 hover:bg-gray-800 hover:text-white transition-colors duration-200 shadow-sm">
+            <span class="text-lg">→</span>
+        </button>
+    {% endif %}
+
+</div>
+{% endif %}

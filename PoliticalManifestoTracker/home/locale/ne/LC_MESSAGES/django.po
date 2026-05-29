@@ -1,0 +1,231 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-30 17:18+0545\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: .\PoliticalManifestoTracker\settings.py:20
+msgid "English"
+msgstr ""
+
+#: .\PoliticalManifestoTracker\settings.py:21
+msgid "Nepali"
+msgstr ""
+
+#: .\home\templates\home\base.html:40
+msgid "100 Day"
+msgstr "१०० दिन"
+
+#: .\home\templates\home\base.html:47
+msgid "Representative"
+msgstr "प्रतिनिधि"
+
+#: .\home\templates\home\base.html:80
+msgid "Tracking promises. Holding power accountable."
+msgstr "वाचाको निगरानी। सत्ताको जवाफदेही।"
+
+#: .\home\templates\home\base.html:95
+msgid "About Us"
+msgstr "हाम्रोबारे"
+
+#: .\home\templates\home\base.html:99
+msgid "Legal / Policies"
+msgstr "कानुनी / नीतिहरू"
+
+msgid "All Status"
+msgstr "सबै स्थिति"
+
+msgid "Completed"
+msgstr "सम्पन्न"
+
+msgid "In Progress"
+msgstr "प्रगतिमा"
+
+msgid "Not Started"
+msgstr "सुरु भएको छैन"
+
+msgid "All Categories"
+msgstr "सबै श्रेणीहरू"
+
+msgid "Category:"
+msgstr "श्रेणी"
+
+msgid "Regional"
+msgstr "क्षेत्रीय"
+
+msgid "National"
+msgstr "राष्ट्रिय"
+
+msgid "Manifestos"
+msgstr "घोषणापत्रहरू"
+
+msgid "Legal Terms"
+msgstr "कानुनी सर्तहरू"
+
+msgid "100 Day Plan -- National Manifestos"
+msgstr "१०० दिन योजना -- राष्ट्रिय घोषणापत्रहरू"
+
+msgid "Welcome to Nepal Political Manifesto Tracker. By using this website, you agree to the following terms:"
+msgstr "नेपाल राजनीतिक घोषणापत्र ट्र्याकरमा स्वागत छ। यो वेबसाइट प्रयोग गरेर, तपाईं निम्न सर्तहरूमा सहमत हुनुहुन्छ:"
+
+msgid "The content on this website is for informational purposes only."
+msgstr "यस वेबसाइटको सामग्री केवल सूचनात्मक उद्देश्यका लागि हो।"
+
+msgid "Users must use the website responsibly and not misuse, copy, or republish the content for commercial purposes."
+msgstr "प्रयोगकर्ताहरूले वेबसाइट जिम्मेवारीपूर्वक प्रयोग गर्नुपर्छ र व्यावसायिक उद्देश्यका लागि सामग्री दुरुपयोग, प्रतिलिपि वा पुनःप्रकाशन गर्न हुँदैन।"
+
+msgid "We reserve the right to update or modify the website content and terms at any time without prior notice."
+msgstr "हामी पूर्व सूचना बिना जुनसुकै समयमा वेबसाइट सामग्री र सर्तहरू अद्यावधिक वा परिमार्जन गर्ने अधिकार राख्छौं।"
+
+msgid "By using this website, you accept that the website cannot be held responsible for any decisions made based on the information provided."
+msgstr "यो वेबसाइट प्रयोग गरेर, तपाईं स्वीकार गर्नुहुन्छ कि प्रदान गरिएको जानकारीको आधारमा गरिएका निर्णयहरूका लागि वेबसाइटलाई जिम्मेवार ठहराउन सकिँदैन।"
+
+msgid "Your privacy is important to us.Here's how we handle data:"
+msgstr "तपाईंको गोपनीयता हाम्रा लागि महत्त्वपूर्ण छ।हामी डेटा यसरी ह्यान्डल गर्छौं:"
+
+msgid "We do not sell, rent, or share your personal information with third parties."
+msgstr "हामी तपाईंको व्यक्तिगत जानकारी तेस्रो पक्षलाई बेच्दैनौं, भाडामा दिँदैनौं वा साझा गर्दैनौं।"
+
+msgid "Any information you provide (such as email for newsletters) is used only for the stated purpose."
+msgstr "तपाईंले प्रदान गर्नुभएको कुनै पनि जानकारी (जस्तै न्यूजलेटरका लागि इमेल) केवल उल्लिखित उद्देश्यका लागि मात्र प्रयोग गरिन्छ।"
+
+msgid "We may use cookies or website analytics to improve user experience, but personal information is kept secure."
+msgstr "हामी प्रयोगकर्ता अनुभव सुधार गर्न कुकिज वा वेबसाइट एनालिटिक्स प्रयोग गर्न सक्छौं, तर व्यक्तिगत जानकारी सुरक्षित राखिन्छ।"
+
+msgid "By using this website, you consent to the collection and use of information as described in this policy."
+msgstr "यो वेबसाइट प्रयोग गरेर, तपाईं यस नीतिमा वर्णन गरिएअनुसार जानकारी सङ्कलन र प्रयोगमा सहमति दिनुहुन्छ।"
+
+msgid "All manifesto data and progress updates are gathered from official sources and verified third-party reports."
+msgstr "सबै घोषणापत्र डेटा र प्रगति अद्यावधिकहरू आधिकारिक स्रोतहरू र प्रमाणित तेस्रो-पक्ष प्रतिवेदनहरूबाट सङ्कलन गरिएका हुन्।"
+
+msgid "We strive to ensure the information is accurate and up-to-date, but we cannot guarantee completeness or correctness."
+msgstr "हामी जानकारी सटीक र अद्यावधिक छ भनी सुनिश्चित गर्न प्रयास गर्छौं, तर हामी पूर्णता वा शुद्धताको ग्यारेन्टी दिन सक्दैनौं।"
+
+msgid "This website is for informational purposes only and does not provide legal, financial, or political advice."
+msgstr "यो वेबसाइट केवल सूचनात्मक उद्देश्यका लागि हो र कानुनी, वित्तीय वा राजनीतिक सल्लाह प्रदान गर्दैन।"
+
+msgid "Users are responsible for how they interpret and use the information provided here."
+msgstr "यहाँ प्रदान गरिएको जानकारी कसरी व्याख्या र प्रयोग गर्ने भन्ने कुरामा प्रयोगकर्ताहरू आफैं जिम्मेवार छन्।"
+
+msgid "© 2026 Nepal Political Manifesto Tracker. All rights reserved."
+msgstr "© २०२६ नेपाल राजनीतिक घोषणापत्र ट्र्याकर। सर्वाधिकार सुरक्षित।"
+
+msgid "Unauthorized copying, distribution, or commercial use of the website content is prohibited."
+msgstr "वेबसाइट सामग्रीको अनधिकृत प्रतिलिपि, वितरण वा व्यावसायिक प्रयोग निषेधित छ।"
+
+msgid "By using this website, you agree to all the above terms and policies."
+msgstr "यो वेबसाइट प्रयोग गरेर, तपाईं माथिका सबै सर्त र नीतिहरूमा सहमत हुनुहुन्छ।"
+
+msgid "District Progress Map"
+msgstr "जिल्ला प्रगति नक्सा"
+
+msgid "Copyright & Legal Notice"
+msgstr "प्रतिलिपि अधिकार र कानुनी सूचना"
+
+msgid "Select a district on the map to see local manifestos"
+msgstr "स्थानीय घोषणापत्रहरू हेर्न नक्सामा जिल्ला छान्नुहोस्"
+
+msgid "Click a district above to load results..."
+msgstr "नतिजाहरू लोड गर्न माथि जिल्लामा क्लिक गर्नुहोस्..."
+
+msgid "View Details"
+msgstr "विवरण हेर्नुहोस्"
+
+msgid "View Manifesto"
+msgstr "घोषणापत्र हेर्नुहोस्"
+
+msgid "No manifestos found."
+msgstr "कुनै घोषणापत्र फेला परेन।"
+
+msgid "Name:"
+msgstr "नाम:"
+
+msgid "Term Duration:"
+msgstr "कार्यकाल अवधि:"
+
+msgid "District:"
+msgstr "जिल्ला:"
+
+msgid "Division of Labor:"
+msgstr "श्रम विभाजन:"
+
+msgid "Party:"
+msgstr "दल:"
+
+msgid "Facebook:"
+msgstr "फेसबुक:"
+
+msgid "Instagram:"
+msgstr "इन्स्टाग्राम:"
+
+msgid "Twitter:"
+msgstr "ट्विटर:"
+
+msgid "Progress"
+msgstr "प्रगति"
+
+msgid "No representatives found"
+msgstr "कुनै प्रतिनिधि फेला परेनन्"
+
+msgid "Terms & Conditions"
+msgstr "नियम र शर्तहरू"
+
+msgid "Privacy Policy"
+msgstr "गोपनीयता नीति"
+
+msgid "Disclaimer"
+msgstr "अस्वीकरण"
+
+
+msgid "Welcome to Nepal Political Manifesto Tracker, your trusted platform to track the promises and progress of political representatives in Nepal.Our mission is to bring transparency, accountability, and clarity to the political process by making manifestos easily accessible to every citizen."
+msgstr "नेपाल राजनीतिक घोषणापत्र ट्र्याकरमा स्वागत छ, जुन नेपालका राजनीतिक प्रतिनिधिहरूको प्रतिबद्धता र प्रगतिको लेखाजोखा राख्ने तपाईंको भरपर्दो माध्यम हो। घोषणापत्रहरूलाई प्रत्येक नागरिकको सहज पहुँचमा पुर्‍याएर राजनीतिक प्रक्रियामा पारदर्शिता, उत्तरदायित्व र स्पष्टता ल्याउनु नै हाम्रो लक्ष्य हो।"
+
+
+msgid "Our platform focuses on:"
+msgstr "हाम्रो मञ्च यी कुराहरूमा केन्द्रित छ:"
+
+msgid "With our platform, you can:"
+msgstr "हाम्रो मञ्चको साथमा, तपाईं गर्न सक्नुहुन्छ:"
+
+msgid "Make informed decisions and engage with the political process confidently."
+msgstr "सूचित निर्णयहरू गर्नुहोस् र राजनीतिक प्रक्रियामा आत्मविश्वासका साथ संलग्न हुनुहोस्।"
+
+msgid "Track the progress of each promise in real-time."
+msgstr "प्रत्येक वाचाको प्रगति वास्तविक समयमा ट्र्याक गर्नुहोस्।"
+
+msgid "Explore the manifestos of all elected representatives."
+msgstr "सबै निर्वाचित प्रतिनिधिहरूका घोषणापत्रहरू अन्वेषण गर्नुहोस्।"
+
+msgid "We believe that a well-informed citizen is the backbone of a strong democracy.Our team is committed to providing accurate, up-to-date, and easy-to-understand information so that every Nepali can hold leaders accountable and actively participate in shaping the nation's future."
+msgstr "हामी विश्वास गर्छौँ कि एक सुसूचित नागरिक नै बलियो लोकतन्त्रको मेरुदण्ड हो। हाम्रो टोली सही, अद्यावधिक र बुझ्न सजिलो सूचना प्रदान गर्न प्रतिबद्ध छ, ताकि प्रत्येक नेपालीले आफ्ना नेताहरूलाई जिम्मेवार बनाउन र राष्ट्रको भविष्य निर्माणमा सक्रिय रूपमा सहभागी हुन सकून्।"
+
+msgid "Engagement – Citizens can stay updated and participate in democratic processes."
+msgstr "संलग्नता – नागरिकहरू अद्यावधिक रहन र लोकतान्त्रिक प्रक्रियाहरूमा सहभागी हुन सक्छन्।"
+
+msgid "Empowerment – Encouraging informed decisions during elections and public discourse."
+msgstr "सशक्तीकरण – निर्वाचन र सार्वजनिक विमर्शका क्रममा सूचित निर्णयहरूलाई प्रोत्साहन गर्दै।"
+
+msgid "Whether you are a student, journalist, researcher, or an engaged citizen, our platform is designed to provide the tools and knowledge you need to understand Nepalese politics and the promises made by elected officials."
+msgstr "चाहे तपाईं विद्यार्थी, पत्रकार, अनुसन्धानकर्ता वा एक सक्रिय नागरिक हुनुहोस्, हाम्रो मञ्च नेपाली राजनीति र निर्वाचित अधिकारीहरूद्वारा गरिएका वाचाहरू बुझ्नका लागि आवश्यक उपकरण र ज्ञान प्रदान गर्न डिजाइन गरिएको छ।"
+
+msgid "Accessibility – Information is presented in a clear and structured way for everyone."
+msgstr "पहुँचयोग्यता – जानकारी सबैका लागि स्पष्ट र संरचित तरिकाले प्रस्तुत गरिएको छ।"
+
+msgid "Transparency – We provide verified data directly from official sources."
+msgstr "पारदर्शिता – हामी आधिकारिक स्रोतहरूबाट सीधै प्रमाणित डेटा प्रदान गर्छौं।"
+
+msgid "Join us in promoting transparency, empowering citizens, and building a stronger, more accountable democracy in Nepal. Together, we can ensure that every promise is tracked and every citizen is informed."
+msgstr "पारदर्शिता प्रवर्द्धन गर्न, नागरिकहरूलाई सशक्त बनाउन र नेपालमा एक बलियो, थप जवाफदेही लोकतन्त्र निर्माण गर्न हामीसँग सामेल हुनुहोस्। सँगै, हामी सुनिश्चित गर्न सक्छौं कि प्रत्येक वाचा ट्र्याक गरिएको छ र प्रत्येक नागरिक सूचित छ।"

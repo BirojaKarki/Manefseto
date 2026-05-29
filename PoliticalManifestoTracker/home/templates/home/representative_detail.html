@@ -1,0 +1,83 @@
+{% extends 'home/base.html' %}
+{% load static %}
+{% load i18n %} 
+{% block content %}
+<div class="min-h-screen w-full bg-cover bg-center bg-no-repeat bg-fixed py-10" 
+     style="background-image: url('{% static 'home/images/nepalmap.png' %}');">
+    
+    <div class="max-w-7xl mx-auto px-6">
+          <div class="w-full flex justify-end mb-6">
+            <a href="{% url 'home:representative' %}" 
+               class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold px-4 py-2 rounded shadow-sm text-sm transition">
+                ← Back
+            </a>
+        </div>
+        <!-- Representative Info -->
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-10 mb-12 text-black">
+            <div class="w-48 h-48 rounded-full overflow-hidden bg-white border-none shadow-xl flex-shrink-0">
+                {% if representative.profile_image %}
+                    <img src="{{ representative.profile_image.url }}" alt="{{ representative.name }}" class="w-full h-full object-cover">
+                {% else %}
+                    <img src="{% static 'home/images/default_character.png' %}" class="w-full h-full object-cover">
+                {% endif %}
+            </div>
+
+            <div class="text-xl space-y-1 pt-6" style="font-family: 'Times New Roman', Times, serif;">
+                <p><strong> {% trans "Name:" %}</strong> {{ representative.name }}</p>
+                <p><strong> {% trans "Party:" %}</strong> {{ representative.party_name }}</p>
+                <p><strong> {% trans "Division of Labor:" %}</strong> {{ representative.division_of_labor }}</p>
+                <p><strong> {% trans "District:" %}</strong> {{ representative.district }}</p>
+                <p><strong> {% trans "Category:" %}</strong> {{ representative.category }}</p>
+                <p><strong> {% trans "Term Duration:" %}</strong> {{ representative.term_duration }}</p>
+                <p><strong> {% trans "Facebook:" %}</strong> {{ representative.social_facebook }}</p>
+                <p><strong> {% trans "Instagram:" %}</strong> {{ representative.social_instagram }}</p>
+                <p><strong> {% trans "Twitter:" %}</strong> {{ representative.social_twitter }}</p>
+            </div>
+        </div>
+
+        <!-- Manifestos -->
+        <h2 class="text-3xl font-bold mb-6 italic text-black text-center" style="font-family: 'Times New Roman', Times, serif;">
+   {% trans "Manifestos" %} 
+</h2>
+
+        <div class="space-y-6">
+            {% for manifesto in representative.manifestos.all %}
+            <div class="manifesto-card bg-white/70 backdrop-blur-md p-6 rounded-sm shadow-md border-b-4 border-gray-400">
+                <div class="flex justify-between items-start">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-xl">⏱️</span>
+                        <h3 class="font-bold text-lg italic text-black">{{ manifesto.title }}</h3>
+                    </div>
+                    <span class="bg-gray-500/80 text-white px-4 py-1 rounded-full text-xs font-semibold">{{ manifesto.status }}</span>
+                </div>
+                {% if manifesto.subheading %}
+                <p class="text-[10px] uppercase mt-1 text-gray-800 font-bold tracking-tight">{{ manifesto.subheading }}</p>
+                {% endif %}
+                <p class="mt-2 text-sm text-gray-700">{{ manifesto.details }}</p>
+
+                <div class="mt-6">
+                    <div class="flex justify-between text-xs font-bold mb-1 italic">
+                        <span>{% trans "Progress" %}</span>
+                        <span>{{ manifesto.progress }}%</span>
+                    </div>
+                    <div class="w-full bg-gray-300 h-1 rounded-full overflow-hidden">
+                        <div class="bg-slate-800 h-full transition-all duration-500" style="width: {{ manifesto.progress }}%;"></div>
+                    </div>
+                </div>
+
+                <div class="mt-4 text-right">
+                    <a href="{% url 'home:manifesto_detail' manifesto.id %}" class="text-blue-800 font-bold hover:underline text-sm inline-flex items-center">
+                      {% trans "View Details" %}   <span class="ml-2">→</span>
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="text-center py-20">
+                <p class="text-xl font-bold text-gray-600">{% trans "No manifestos found." %}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+{% endblock %}

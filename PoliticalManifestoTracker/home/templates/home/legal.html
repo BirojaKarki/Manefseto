@@ -1,0 +1,74 @@
+{% extends 'home/base.html' %}
+{% load static %}
+{% load i18n %} 
+{% block content %}
+<div class="min-h-screen bg-cover bg-center bg-no-repeat bg-fixed" 
+     style="background-position:15% 45% center; background-image: url('{% static 'home/images/nepalmap.png' %}'); margin-bottom:-32px">
+     
+    <div class="max-w-4xl mx-auto px-4 py-20 relative">
+
+        <!-- Back to Home Button -->
+        <div class="absolute top-8 right-8">
+            <a href="{% url 'home:home' %}" 
+               class="px-5 py-2 rounded-lg bg-blue-100 text-blue-800 font-semibold shadow hover:bg-blue-200 transition duration-200">
+                 {% trans "← Back to Home" %}
+            </a>
+        </div>
+
+        <!-- Legal & Policies Card -->
+        <div class="bg-white/70 backdrop-blur-md p-10 rounded-2xl shadow-md border-b-4 border-blue-200 space-y-12">
+
+            <!-- Legal Terms -->
+            <section id="legal">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">{% trans "Legal Terms" %}</h2>
+                <p class="text-gray-800 leading-relaxed">
+                  {% trans "Welcome to Nepal Political Manifesto Tracker. By using this website, you agree to the following terms:" %} 
+                </p>
+                <ul class="list-disc list-inside mt-2 space-y-1 text-gray-800">
+                    <li>{% trans "The content on this website is for informational purposes only." %}</li>
+                    <li>{% trans "Users must use the website responsibly and not misuse, copy, or republish the content for commercial purposes." %}</li>
+                    <li>{% trans "We reserve the right to update or modify the website content and terms at any time without prior notice." %}</li>
+                    <li>{% trans "By using this website, you accept that the website cannot be held responsible for any decisions made based on the information provided." %}</li>
+                </ul>
+            </section>
+
+            <!-- Privacy Policy -->
+            <section id="privacy">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">{% trans "Privacy Policy" %}</h2>
+                <p class="text-gray-800 leading-relaxed">
+                    {% trans "Your privacy is important to us.Here's how we handle data:" %}
+                </p>
+                <ul class="list-disc list-inside mt-2 space-y-1 text-gray-800">
+                    <li>{% trans "We do not sell, rent, or share your personal information with third parties." %}</li>
+                    <li>{% trans "Any information you provide (such as email for newsletters) is used only for the stated purpose." %}</li>
+                    <li>{% trans "We may use cookies or website analytics to improve user experience, but personal information is kept secure." %}</li>
+                    <li>{% trans "By using this website, you consent to the collection and use of information as described in this policy." %}</li>
+                </ul>
+            </section>
+
+            <!-- Disclaimer -->
+            <section id="disclaimer">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">{% trans "Disclaimer" %}</h2>
+                <ul class="list-disc list-inside mt-2 space-y-1 text-gray-800">
+                    <li>{% trans "All manifesto data and progress updates are gathered from official sources and verified third-party reports." %}</li>
+                    <li>{% trans "We strive to ensure the information is accurate and up-to-date, but we cannot guarantee completeness or correctness." %}</li>
+                    <li>{% trans "This website is for informational purposes only and does not provide legal, financial, or political advice." %}</li>
+                    <li>{% trans "Users are responsible for how they interpret and use the information provided here." %}</li>
+                </ul>
+            </section>
+
+            <!-- Copyright & Legal Notice -->
+            <section id="copyright">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">{% trans "Copyright & Legal Notice" %}</h2>
+                <ul class="list-disc list-inside mt-2 space-y-1 text-gray-800">
+                    <li>{% trans "© 2026 Nepal Political Manifesto Tracker. All rights reserved." %}</li>
+                    <li>{% trans "Unauthorized copying, distribution, or commercial use of the website content is prohibited." %}</li>
+                    <li>{% trans "By using this website, you agree to all the above terms and policies." %}</li>
+                </ul>
+            </section>
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}

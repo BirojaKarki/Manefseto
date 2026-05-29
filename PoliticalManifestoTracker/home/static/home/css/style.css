@@ -1,0 +1,18 @@
+body {
+    background-color: #2b69db;
+}
+html{
+    background-color: #f3f4f6; /* Tailwind's gray-100 */
+    margin: 0;
+}
+.logo-font {
+        font-family: 'Inter', sans-serif;
+        font-weight: 900;
+        text-transform: uppercase;
+    }
+
+    /* Professional Touch: Bold the headings but keep the handwriting style */
+    h1, h2, h3, .font-bold {
+        font-weight: 700;
+        color: #1a202c;
+    }

@@ -1,0 +1,102 @@
+{% extends 'home/base.html' %}
+{% load static %}
+{% load i18n %} 
+{% block content %}
+
+<div class="min-h-screen bg-cover bg-center bg-no-repeat bg-fixed"
+     style="background-image: url('{% static 'home/images/nepalmap.png' %}'); margin-bottom:-32px">
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+
+        <!-- FILTER SECTION -->
+        <form id="filter-form" class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10 sticky top-[72px] z-40 py-4">
+
+            <!-- STATUS FILTER -->
+            <div class="bg-gray-200/80 backdrop-blur-sm p-4 rounded shadow-sm">
+                <select name="status" class="bg-transparent w-full font-bold text-xl outline-none cursor-pointer">
+                    <option value="">{% trans "All Status" %}</option>
+                    <option value="Completed" {% if request.GET.status == "Completed" %}selected{% endif %}>{% trans "Completed" %}</option>
+                    <option value="In Progress" {% if request.GET.status == "In Progress" %}selected{% endif %}> {% trans "In Progress" %}</option>
+                    <option value="Not Started" {% if request.GET.status == "Not Started" %}selected{% endif %}>{% trans "Not Started" %}</option>
+                </select>
+            </div>
+
+            <!-- SEARCH -->
+            <div class="bg-gray-200/80 backdrop-blur-sm p-4 rounded shadow-sm flex items-center">
+                <input type="text" name="search" value="{{ request.GET.search }}" placeholder="Search manifesto..."
+                       class="bg-transparent w-full outline-none placeholder-gray-500">
+                <button type="submit" class="text-xl ml-2">🔍</button>
+            </div>
+
+            <!-- CATEGORY FILTER -->
+            <div class="bg-gray-200/80 backdrop-blur-sm p-4 rounded shadow-sm">
+                <select name="category" class="bg-transparent w-full font-bold text-xl outline-none cursor-pointer">
+                    <option value=""> {% trans "All Categories" %}</option>
+                    <option value="Regional" {% if request.GET.category == "Regional" %}selected{% endif %}> {% trans "Regional" %}</option>
+                    <option value="National" {% if request.GET.category == "National" %}selected{% endif %}> {% trans "National" %}</option>
+                </select>
+            </div>
+
+        </form>
+
+        <!-- MANIFESTO LIST -->
+        <div id="manifesto-list" class="space-y-6">
+            {% include 'home/manifesto_list.html' %}
+        </div>
+
+    </div>
+</div>
+
+<!-- AJAX SCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.querySelector('input[name="search"]');
+    const statusDropdown = document.querySelector('select[name="status"]');
+    const categoryDropdown = document.querySelector('select[name="category"]');
+    const manifestoList = document.getElementById('manifesto-list');
+    let debounceTimer;
+
+    const fetchManifestos = (page = 1) => {
+        const status = statusDropdown.value;
+        const category = categoryDropdown.value;
+        const search = searchInput.value;
+
+        const params = new URLSearchParams({status, category, search, page});
+
+        fetch(`?${params.toString()}`, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+            .then(res => res.json())
+            .then(data => {
+                manifestoList.innerHTML = data.html;
+                window.scrollTo({ top: manifestoList.offsetTop - 100, behavior: 'smooth' });
+            })
+            .catch(err => console.error("Error fetching manifestos:", err));
+    };
+
+    // Trigger search on typing with debounce
+    searchInput.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+            fetchManifestos(1); // Reset to page 1 on new search
+        }, 300);
+    });
+
+    // Trigger search when filters change
+    statusDropdown.addEventListener('change', () => fetchManifestos(1));
+    categoryDropdown.addEventListener('change', () => fetchManifestos(1));
+
+    // Handle pagination clicks
+    manifestoList.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pagi-btn');
+        if (btn) {
+            e.preventDefault();
+            const page = btn.getAttribute('data-page');
+            fetchManifestos(page);
+        }
+    });
+
+    // Prevent default form submit
+    document.getElementById('filter-form').addEventListener('submit', e => e.preventDefault());
+});
+</script>
+
+{% endblock %}

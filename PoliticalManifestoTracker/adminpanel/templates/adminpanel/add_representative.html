@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Representative</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Enhanced input sizes for a "bigger" look */
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem; /* Increased padding */
+            border-radius: 0.75rem;
+            border: 1px solid #f9a8d4;
+            outline: none;
+            margin-top: 0.35rem;
+            font-size: 1rem; /* Larger text inside boxes */
+        }
+        input:focus, select:focus { 
+            border-color: #db2777; 
+            ring: 2px ring-pink-500; 
+            background-color: #fffafc;
+        }
+        label { 
+            font-weight: 700; 
+            color: #374151; 
+            margin-left: 0.25rem;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-pink-100 via-white to-pink-50 flex justify-center items-center min-h-screen py-12">
+
+<div class="bg-white shadow-2xl rounded-3xl p-10 w-full max-w-3xl border border-pink-100">
+
+    <h2 class="text-3xl font-bold text-center text-pink-600 mb-8 tracking-tight">
+        Add Representative
+    </h2>
+
+    <form method="POST" enctype="multipart/form-data" class="space-y-8">
+        {% csrf_token %}
+
+        <div class="space-y-6">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col">
+                    {{ form.name_en.label_tag }}
+                    {{ form.name_en }}
+                </div>
+                <div class="flex flex-col">
+                    {{ form.name_ne.label_tag }}
+                    {{ form.name_ne }}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col">
+                    {{ form.category.label_tag }}
+                    {{ form.category }}
+                </div>
+                <div class="flex flex-col">
+                    {{ form.profile_image.label_tag }}
+                    <div class="mt-1">{{ form.profile_image }}</div>
+                </div>
+            </div>
+
+            <hr class="border-pink-100">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col">
+                    {{ form.division_of_labor_en.label_tag }}
+                    {{ form.division_of_labor_en }}
+                </div>
+                <div class="flex flex-col">
+                    {{ form.division_of_labor_ne.label_tag }}
+                    {{ form.division_of_labor_ne }}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col">
+                    {{ form.district_en.label_tag }}
+                    {{ form.district_en }}
+                </div>
+                <div class="flex flex-col">
+                    {{ form.district_ne.label_tag }}
+                    {{ form.district_ne }}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col">
+                    {{ form.party_name_en.label_tag }}
+                    {{ form.party_name_en }}
+                </div>
+                <div class="flex flex-col">
+                    {{ form.term_duration.label_tag }}
+                    {{ form.term_duration }}
+                </div>
+            </div>
+            
+            <div class="flex flex-col">
+                {{ form.party_name_ne.label_tag }}
+                {{ form.party_name_ne }}
+            </div>
+
+            <hr class="border-pink-100">
+
+            <div class="bg-pink-50/50 p-6 rounded-2xl space-y-4">
+                <p class="font-bold text-pink-700 uppercase text-xs tracking-widest px-1">Social Media Presence</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="flex flex-col">
+                        {{ form.social_facebook.label_tag }}
+                        {{ form.social_facebook }}
+                    </div>
+                    <div class="flex flex-col">
+                        {{ form.social_instagram.label_tag }}
+                        {{ form.social_instagram }}
+                    </div>
+                    <div class="flex flex-col">
+                        {{ form.social_twitter.label_tag }}
+                        {{ form.social_twitter }}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="flex justify-between items-center mt-10 pt-6 border-t border-gray-100">
+            <a href="{% url 'adminpanel:dashboard' %}" 
+               class="px-6 py-3 rounded-xl bg-gray-100 text-gray-600 font-medium hover:bg-gray-200 transition">
+               Cancel
+            </a>
+
+            <button type="submit"
+                class="px-10 py-3 rounded-xl bg-pink-500 text-white font-bold shadow-lg shadow-pink-200 hover:bg-pink-600 hover:-translate-y-0.5 transition-all duration-200">
+                Save Representative
+            </button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

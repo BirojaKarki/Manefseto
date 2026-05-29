@@ -1,0 +1,33 @@
+{% load static %}
+{% load i18n %}
+{% for rep in representatives %}
+<a href="{% url 'home:representative_detail' rep.id %}" 
+   class="block group transition-transform duration-300 hover:scale-[1.02]">
+
+    <div class="bg-[#C2B2B2] p-6 rounded-sm shadow-xl flex items-start space-x-6 border-none 
+                transition-all duration-300 group-hover:shadow-2xl group-hover:shadow-white/40">
+
+        <div class="w-32 h-32 rounded-full overflow-hidden bg-white flex-shrink-0">
+            {% if rep.profile_image %}
+                <img src="{{ rep.profile_image.url }}" class="w-full h-full object-cover">
+            {% else %}
+                <img src="{% static 'home/images/default.png' %}" class="w-full h-full object-cover">
+            {% endif %}
+        </div> 
+
+        <div class="text-black font-semibold space-y-1 text-sm pt-2">
+            <p>{% trans "Name:" %} {{ rep.name }}</p>
+            <p>{% trans "Party:" %}  {{ rep.party_name }}</p>
+            <p>{% trans "Division of Labor:" %}{{rep.division_of_labor}}</p>
+            <p>{% trans "District:" %} {{ rep.district }}</p>
+            <p>{% trans "Term Duration:" %}  {{ rep.term_duration }}</p>
+            <p>{% trans "Twitter:" %} {{rep.social_twitter}}</p>
+                   
+        </div>
+
+    </div>
+</a>
+{% empty %}
+<p class="text-center text-gray-700 font-bold">No representatives found</p>
+{% endfor %}
+

@@ -1,0 +1,61 @@
+{% extends 'home/base.html' %}
+{% load static %}
+{% load i18n %} 
+{% block content %}
+<div class="min-h-screen bg-cover bg-center bg-no-repeat bg-fixed" 
+     style="background-position:15% 45% center; background-image: url('{% static 'home/images/nepalmap.png' %}'); margin-bottom:-32px">
+     
+    <div class="max-w-4xl mx-auto px-4 py-20 relative">
+
+        <!-- Back to Home Button at Top Right -->
+        <div class="absolute top-8 right-8">
+            <a href="{% url 'home:home' %}" 
+               class="px-5 py-2 rounded-lg bg-blue-100 text-blue-800 font-semibold shadow hover:bg-blue-200 transition duration-200">
+               ← Back to Home
+            </a>
+        </div>
+
+        <!-- About Us Card -->
+        <div class="bg-white/20 backdrop-blur-md p-10 rounded-2xl shadow-md border-b-4 border-blue-200">
+
+            <h1 class="text-4xl font-bold text-gray-900 mb-6 text-center">{% trans "About Us" %}</h1>
+
+            <p class="text-gray-800 text-lg leading-relaxed mb-4">
+               {% trans "Welcome to Nepal Political Manifesto Tracker, your trusted platform to track the promises and progress of political representatives in Nepal.Our mission is to bring transparency, accountability, and clarity to the political process by making manifestos easily accessible to every citizen." %}</p>
+
+            <p class="text-gray-800 text-lg leading-relaxed mb-4">
+               {% trans "With our platform, you can:" %} 
+                <ul class="list-disc list-inside mt-2 space-y-1">
+                    <li>{% trans "Explore the manifestos of all elected representatives." %}</li>
+                    <li>{% trans "Track the progress of each promise in real-time." %}</li>
+                    <li>{% trans "Make informed decisions and engage with the political process confidently." %}</li>
+                </ul>
+            </p>
+
+            <p class="text-gray-800 text-lg leading-relaxed mb-4">
+              {% trans "We believe that a well-informed citizen is the backbone of a strong democracy.Our team is committed to providing accurate, up-to-date, and easy-to-understand information so that every Nepali can hold leaders accountable and actively participate in shaping the nation's future." %} 
+            </p>
+
+            <p class="text-gray-800 text-lg leading-relaxed mb-4">
+               {% trans "Our platform focuses on:" %} 
+                <ul class="list-disc list-inside mt-2 space-y-1">
+                    <li>{% trans "Transparency – We provide verified data directly from official sources." %}</li>
+                    <li>{% trans "Accessibility – Information is presented in a clear and structured way for everyone." %}</li>
+                    <li>{% trans "Engagement – Citizens can stay updated and participate in democratic processes." %}</li>
+                    <li>{% trans "Empowerment – Encouraging informed decisions during elections and public discourse." %}</li>
+                </ul>
+            </p>
+
+            <p class="text-gray-800 text-lg leading-relaxed mb-4">
+               {% trans "Whether you are a student, journalist, researcher, or an engaged citizen, our platform is designed to provide the tools and knowledge you need to understand Nepalese politics and the promises made by elected officials." %} 
+            </p>
+
+            <p class="text-gray-800 text-lg leading-relaxed mb-4">
+               {% trans "Join us in promoting transparency, empowering citizens, and building a stronger, more accountable democracy in Nepal. Together, we can ensure that every promise is tracked and every citizen is informed." %} 
+            </p>
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}

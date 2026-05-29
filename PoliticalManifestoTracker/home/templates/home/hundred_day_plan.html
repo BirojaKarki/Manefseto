@@ -1,0 +1,90 @@
+{% extends 'home/base.html' %}
+{% load static %}
+{% load i18n %} 
+
+{% block content %}
+<div id="page-top"></div>
+
+<div class="min-h-screen bg-cover bg-center bg-no-repeat bg-fixed"
+     style="background-position:15% 45% center; 
+            background-image: url('{% static 'home/images/nepalmap.png' %}'); 
+            margin-bottom:-32px;">
+
+    <div class="max-w-7xl mx-auto px-4 py-10">
+        
+        <h1 class="text-4xl font-extrabold text-center mb-8 text-slate-900 tracking-tight">
+             {% trans "100 Day Plan" %} 
+             <span class="block text-xl font-medium text-gray-700 mt-2">{% trans "National Manifestos" %}</span>
+        </h1>
+
+        <div class="max-w-2xl mx-auto mb-12">
+            <form id="filter-form" class="relative group">
+                <input type="text" name="search" 
+                       placeholder="{% trans 'Search national manifestos...' %}"
+                       class="w-full pl-12 pr-4 py-4 rounded-full border-2 border-gray-300 focus:border-slate-800 focus:outline-none shadow-lg transition-all text-lg"
+                       value="{{ request.GET.search|default:'' }}">
+                <div class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-slate-800">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+            </form>
+        </div>
+
+        <div id="manifesto-list" class="space-y-8">
+            {% include 'home/manifesto_list.html' %}
+        </div>
+
+    </div> 
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const manifestoList = document.getElementById('manifesto-list');
+    const searchInput = document.querySelector('input[name="search"]');
+    let debounceTimer = null;
+
+    // Function to fetch manifestos via AJAX
+    const fetchManifestos = (page = 1) => {
+        const search = searchInput.value.trim();
+        const params = new URLSearchParams({ search, page });
+
+        fetch(`?${params.toString()}`, { 
+            headers: { 'X-Requested-With': 'XMLHttpRequest' } 
+        })
+        .then(res => res.json())
+        .then(data => {
+            // Update manifesto list HTML
+            manifestoList.innerHTML = data.html;
+
+            // Update browser URL without reloading
+            window.history.pushState({}, '', `?${params.toString()}`);
+
+            // Scroll to top smoothly
+            document.getElementById('page-top').scrollIntoView({ behavior: 'smooth' });
+        })
+        .catch(err => console.error("Error fetching manifestos:", err));
+    };
+
+    // Trigger search automatically while typing with debounce
+    searchInput.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+            fetchManifestos(1); // Always reset to page 1 when search changes
+        }, 300); // 300ms debounce delay
+    });
+
+    // Handle pagination buttons
+    manifestoList.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pagi-btn');
+        if (btn) {
+            e.preventDefault();
+            const page = btn.getAttribute('data-page');
+            fetchManifestos(page);
+        }
+    });
+
+    // Prevent form submission from reloading page
+    document.getElementById('filter-form').addEventListener('submit', e => e.preventDefault());
+});
+</script>
+{% endblock %}

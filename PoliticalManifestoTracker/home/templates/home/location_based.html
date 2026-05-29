@@ -1,0 +1,63 @@
+{% extends 'home/base.html' %}
+{% load static %}
+{% load i18n %} 
+{% block content %}
+<div class="min-h-screen bg-cover bg-center bg-no-repeat bg-fixed pt-32 pb-10"
+     style="background-image: url('{% static 'home/images/nepalmap.png' %}'); background-position: center 20%;">
+
+    <div class="max-w-7xl mx-auto px-4">
+        
+        <div class="bg-white/70 backdrop-blur-md rounded-2xl p-8 mb-8 border border-white/50 shadow-xl">
+            <h2 class="text-4xl font-bold text-center mb-4 niti-font">{% trans "District Progress Map" %}</h2>
+            <p class="text-center text-slate-600 mb-8 italic">{% trans "Select a district on the map to see local manifestos" %}</p>
+            
+            <!-- Enlarged Map Container -->
+            <div id="map-container" class="w-full h-[700px] md:h-[900px]">
+                {% include 'home/partials/nepal_svg.html' %}
+            </div>
+        </div>
+
+        <!-- Manifesto List -->
+        <div id="manifesto-list" class="space-y-4">
+            <div class="text-center py-10 text-slate-500 font-bold glass-card rounded-lg">
+                {% trans "Click a district above to load results..." %}
+            </div>
+        </div>
+
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const districts = document.querySelectorAll('#map-container svg path');
+    const listContainer = document.getElementById('manifesto-list');
+
+    districts.forEach(district => {
+        district.style.cursor = 'pointer';
+
+        district.addEventListener('click', function(event) {
+            event.preventDefault(); // prevent any default link behavior
+
+            const name = this.getAttribute('name') || this.id;
+
+            // Show loading state
+            listContainer.innerHTML = '<div class="text-center py-10 text-white font-bold">Loading...</div>';
+
+            // Fetch manifesto data
+         fetch(`/location_based?district=${encodeURIComponent(name)}`, {
+    headers: {
+        'X-Requested-With': 'XMLHttpRequest'
+    }
+})
+.then(response => response.text())
+.then(html => {
+    listContainer.innerHTML = html;
+})
+            .catch(error => {
+                console.error('Error fetching manifestos:', error);
+                listContainer.innerHTML = '<div class="text-center py-10 text-red-500 font-bold">Failed to load manifestos.</div>';
+            });
+        });
+    });
+});
+</script>
+{% endblock %}
