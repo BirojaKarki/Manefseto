@@ -15,7 +15,7 @@ def test_represntative(driver):
 
 def get_search_data():
     data=[]
-    with open("data/test_data_search.csv", newline="") as file:
+    with open("automation/data/test_data_search.csv", newline="") as file:
         reader = csv.DictReader(file)
         for row in reader:
             data.append(row)
